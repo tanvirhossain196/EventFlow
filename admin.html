@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+     <title>Admin Dashboard - Campus Connect</title>
+
+     <!-- CSS Files -->
+     <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+     <link rel="stylesheet" type="text/css" href="assets/fonts/line-icons.css">
+     <link rel="stylesheet" type="text/css" href="assets/css/slicknav.css">
+     <link rel="stylesheet" type="text/css" href="assets/css/nivo-lightbox.css">
+     <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
+     <link rel="stylesheet" type="text/css" href="assets/css/main.css">
+     <link rel="stylesheet" type="text/css" href="assets/css/dashboard.css">
+     <link rel="stylesheet" type="text/css" href="assets/css/responsive.css">
+
+     <style>
+          /* Additional Admin-Specific Styles */
+          .admin-sidebar {
+               background: #2d2d2d;
+               min-height: 100vh;
+               position: fixed;
+               left: 0;
+               top: 0;
+               width: 250px;
+               padding-top: 80px;
+               z-index: 100;
+               transition: all 0.3s ease;
+          }
+
+          .admin-sidebar .sidebar-header {
+               padding: 20px;
+               text-align: center;
+               border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          }
+
+          .admin-sidebar .sidebar-header h4 {
+               color: #fff;
+               font-size: 18px;
+               margin: 0;
+          }
+
+          .admin-sidebar .sidebar-menu {
+               list-style: none;
+               padding: 20px 0;
+               margin: 0;
+          }
+
+          .admin-sidebar .sidebar-menu li {
+               margin: 5px 0;
+          }
+
+          .admin-sidebar .sidebar-menu li a {
+               display: flex;
+               align-items: center;
+               padding: 15px 20px;
+               color: #fff;
+               text-decoration: none;
+               transition: all 0.3s ease;
+               border-left: 3px solid transparent;
+          }
+
+          .admin-sidebar .sidebar-menu li a:hover,
+          .admin-sidebar .sidebar-menu li a.active {
+               background: rgba(233, 30, 99, 0.1);
+               border-left-color: #E91E63;
+          }
+
+          .admin-sidebar .sidebar-menu li a i {
+               margin-right: 10px;
+               font-size: 18px;
+               width: 25px;
+          }
+
+          .admin-content {
+               margin-left: 250px;
+               padding: 100px 30px 30px;
+               min-height: 100vh;
+               background: #f5f5f5;
+          }
+
+          .stats-card {
+               background: #fff;
+               padding: 25px;
+               border-radius: 10px;
+               box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+               margin-bottom: 30px;
+               position: relative;
+               overflow: hidden;
+               transition: all 0.3s ease;
+          }
+
+          .stats-card:hover {
+               transform: translateY(-5px);
+               box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+          }
+
+          .stats-card .icon-box {
+               width: 60px;
+               height: 60px;
+               border-radius: 50%;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               font-size: 28px;
+               color: #fff;
+               margin-bottom: 15px;
+          }
+
+          .stats-card.primary .icon-box {
+               background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          }
+
+          .stats-card.success .icon-box {
+               background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+          }
+
+          .stats-card.warning .icon-box {
+               background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+          }
+
+          .stats-card.danger .icon-box {
+               background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+          }
+
+          .stats-card h3 {
+               font-size: 32px;
+               color: #212121;
+               margin: 10px 0 5px;
+               font-weight: 700;
+          }
+
+          .stats-card p {
+               color: #666;
+               margin: 0;
+               font-size: 14px;
+          }
+
+          .admin-card {
+               background: #fff;
+               padding: 30px;
+               border-radius: 10px;
+               box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+               margin-bottom: 30px;
+          }
+
+          .admin-card-header {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               margin-bottom: 25px;
+               padding-bottom: 15px;
+               border-bottom: 2px solid #f5f5f5;
+          }
+
+          .admin-card-header h4 {
+               font-size: 20px;
+               color: #212121;
+               margin: 0;
+               font-weight: 600;
+          }
+
+          .admin-table {
+               width: 100%;
+               margin: 0;
+          }
+
+          .admin-table thead {
+               background: #f8f9fa;
+          }
+
+          .admin-table thead th {
+               border: none;
+               padding: 15px;
+               font-size: 14px;
+               font-weight: 600;
+               color: #212121;
+               text-transform: uppercase;
+               letter-spacing: 0.5px;
+          }
+
+          .admin-table tbody tr {
+               transition: all 0.3s ease;
+               border-bottom: 1px solid #eee;
+          }
+
+          .admin-table tbody tr:hover {
+               background: #f8f9fa;
+          }
+
+          .admin-table tbody td {
+               padding: 15px;
+               vertical-align: middle;
+               font-size: 14px;
+               color: #666;
+          }
+
+          .badge-status {
+               display: inline-block;
+               padding: 6px 12px;
+               border-radius: 20px;
+               font-size: 12px;
+               font-weight: 600;
+               text-transform: uppercase;
+          }
+
+          .badge-status.active {
+               background: #d4edda;
+               color: #155724;
+          }
+
+          .badge-status.pending {
+               background: #fff3cd;
+               color: #856404;
+          }
+
+          .badge-status.cancelled {
+               background: #f8d7da;
+               color: #721c24;
+          }
+
+          .action-buttons {
+               display: flex;
+               gap: 5px;
+          }
+
+          .action-btn {
+               width: 32px;
+               height: 32px;
+               border-radius: 4px;
+               display: inline-flex;
+               align-items: center;
+               justify-content: center;
+               border: none;
+               cursor: pointer;
+               transition: all 0.3s ease;
+               font-size: 14px;
+          }
+
+          .action-btn.edit {
+               background: #e3f2fd;
+               color: #1976d2;
+          }
+
+          .action-btn.edit:hover {
+               background: #1976d2;
+               color: #fff;
+          }
+
+          .action-btn.delete {
+               background: #ffebee;
+               color: #c62828;
+          }
+
+          .action-btn.delete:hover {
+               background: #c62828;
+               color: #fff;
+          }
+
+          .action-btn.view {
+               background: #e8f5e9;
+               color: #2e7d32;
+          }
+
+          .action-btn.view:hover {
+               background: #2e7d32;
+               color: #fff;
+          }
+
+          .form-group label {
+               font-weight: 600;
+               color: #212121;
+               margin-bottom: 8px;
+               display: block;
+          }
+
+          .form-control {
+               border: 1px solid #ddd;
+               border-radius: 5px;
+               padding: 10px 15px;
+               font-size: 14px;
+               transition: all 0.3s ease;
+          }
+
+          .form-control:focus {
+               border-color: #E91E63;
+               box-shadow: 0 0 0 0.2rem rgba(233, 30, 99, 0.25);
+          }
+
+          .chart-container {
+               position: relative;
+               height: 300px;
+               margin-top: 20px;
+          }
+
+          .modal {
+               display: none;
+               position: fixed;
+               z-index: 10000;
+               left: 0;
+               top: 0;
+               width: 100%;
+               height: 100%;
+               background: rgba(0, 0, 0, 0.5);
+          }
+
+          .modal-dialog {
+               max-width: 600px;
+               margin: 50px auto;
+          }
+
+          .modal-content {
+               background: #fff;
+               border-radius: 10px;
+               box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+          }
+
+          .modal-header {
+               padding: 20px 30px;
+               border-bottom: 1px solid #eee;
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+          }
+
+          .modal-header h5 {
+               margin: 0;
+               font-size: 20px;
+               font-weight: 600;
+               color: #212121;
+          }
+
+          .modal-body {
+               padding: 30px;
+          }
+
+          .modal-footer {
+               padding: 20px 30px;
+               border-top: 1px solid #eee;
+               display: flex;
+               justify-content: flex-end;
+               gap: 10px;
+          }
+
+          .close-modal {
+               background: transparent;
+               border: none;
+               font-size: 24px;
+               color: #999;
+               cursor: pointer;
+               line-height: 1;
+          }
+
+          .close-modal:hover {
+               color: #E91E63;
+          }
+
+          .btn-secondary {
+               background: #6c757d;
+               color: #fff;
+               border: none;
+               padding: 10px 20px;
+               border-radius: 5px;
+               cursor: pointer;
+               transition: all 0.3s ease;
+          }
+
+          .btn-secondary:hover {
+               background: #5a6268;
+          }
+
+          @media (max-width: 991px) {
+               .admin-sidebar {
+                    transform: translateX(-100%);
+               }
+
+               .admin-sidebar.active {
+                    transform: translateX(0);
+               }
+
+               .admin-content {
+                    margin-left: 0;
+               }
+          }
+
+          .mobile-menu-toggle {
+               display: none;
+               position: fixed;
+               top: 70px;
+               left: 15px;
+               z-index: 999;
+               background: #E91E63;
+               color: #fff;
+               width: 40px;
+               height: 40px;
+               border-radius: 5px;
+               border: none;
+               cursor: pointer;
+               align-items: center;
+               justify-content: center;
+          }
+
+          @media (max-width: 991px) {
+               .mobile-menu-toggle {
+                    display: flex;
+               }
+          }
+     </style>
+</head>
+
+<body>
+     <!-- Header Area -->
+     <header id="header-wrap">
+          <nav class="navbar navbar-expand-lg fixed-top scrolling-navbar top-nav-collapse">
+               <div class="container">
+                    <div class="navbar-header">
+                         <a href="index.html" class="navbar-brand">
+                              <img src="assets/img/logo.png" alt="Campus Connect">
+                         </a>
+                    </div>
+                    <div class="collapse navbar-collapse" id="main-navbar">
+                         <ul class="navbar-nav mr-auto w-100 justify-content-end">
+                              <li class="nav-item">
+                                   <a class="nav-link" href="dashboard.html">
+                                        <i class="lni-dashboard"></i> Dashboard
+                                   </a>
+                              </li>
+                              <li class="nav-item">
+                                   <a class="nav-link" href="#">
+                                        <i class="lni-user"></i> Admin
+                                   </a>
+                              </li>
+                              <li class="nav-item">
+                                   <a class="nav-link" href="index.html">
+                                        <i class="lni-power-switch"></i> Logout
+                                   </a>
+                              </li>
+                         </ul>
+                    </div>
+               </div>
+          </nav>
+     </header>
+
+     <!-- Mobile Menu Toggle -->
+     <button class="mobile-menu-toggle" onclick="toggleSidebar()">
+          <i class="lni-menu"></i>
+     </button>
+
+     <!-- Admin Sidebar -->
+     <aside class="admin-sidebar" id="adminSidebar">
+          <div class="sidebar-header">
+               <h4>Admin Panel</h4>
+          </div>
+          <ul class="sidebar-menu">
+               <li>
+                    <a href="#dashboard" class="active" onclick="showSection('dashboard')">
+                         <i class="lni-dashboard"></i>
+                         <span>Dashboard</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#events" onclick="showSection('events')">
+                         <i class="lni-calendar"></i>
+                         <span>Event Management</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#create-event" onclick="showSection('create-event')">
+                         <i class="lni-plus"></i>
+                         <span>Create Event</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#tickets" onclick="showSection('tickets')">
+                         <i class="lni-ticket"></i>
+                         <span>Ticket Management</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#discounts" onclick="showSection('discounts')">
+                         <i class="lni-tag"></i>
+                         <span>Discounts & Coupons</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#analytics" onclick="showSection('analytics')">
+                         <i class="lni-bar-chart"></i>
+                         <span>Analytics & Reports</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#users" onclick="showSection('users')">
+                         <i class="lni-users"></i>
+                         <span>User Management</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#notifications" onclick="showSection('notifications')">
+                         <i class="lni-alarm"></i>
+                         <span>Notifications</span>
+                    </a>
+               </li>
+               <li>
+                    <a href="#settings" onclick="showSection('settings')">
+                         <i class="lni-cog"></i>
+                         <span>Settings</span>
+                    </a>
+               </li>
+          </ul>
+     </aside>
+
+     <!-- Admin Content -->
+     <main class="admin-content">
+          <!-- Dashboard Section -->
+          <section id="dashboard-section" class="admin-section">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Dashboard Overview</h2>
+                         </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row">
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card primary">
+                                   <div class="icon-box">
+                                        <i class="lni-calendar"></i>
+                                   </div>
+                                   <h3>24</h3>
+                                   <p>Total Events</p>
+                              </div>
+                         </div>
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card success">
+                                   <div class="icon-box">
+                                        <i class="lni-ticket"></i>
+                                   </div>
+                                   <h3>1,253</h3>
+                                   <p>Tickets Sold</p>
+                              </div>
+                         </div>
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card warning">
+                                   <div class="icon-box">
+                                        <i class="lni-users"></i>
+                                   </div>
+                                   <h3>856</h3>
+                                   <p>Registered Users</p>
+                              </div>
+                         </div>
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card danger">
+                                   <div class="icon-box">
+                                        <i class="lni-revenue"></i>
+                                   </div>
+                                   <h3>৳45,250</h3>
+                                   <p>Total Revenue</p>
+                              </div>
+                         </div>
+                    </div>
+
+                    <!-- Recent Events -->
+                    <div class="row mt-4">
+                         <div class="col-lg-8">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Recent Events</h4>
+                                        <a href="#" class="btn btn-common btn-sm">View All</a>
+                                   </div>
+                                   <div class="table-responsive">
+                                        <table class="admin-table">
+                                             <thead>
+                                                  <tr>
+                                                       <th>Event Name</th>
+                                                       <th>Date</th>
+                                                       <th>Tickets</th>
+                                                       <th>Status</th>
+                                                       <th>Actions</th>
+                                                  </tr>
+                                             </thead>
+                                             <tbody>
+                                                  <tr>
+                                                       <td>Tech Summit 2025</td>
+                                                       <td>Feb 20, 2025</td>
+                                                       <td>150/200</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>Cultural Night</td>
+                                                       <td>Feb 25, 2025</td>
+                                                       <td>89/150</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>Workshop on AI</td>
+                                                       <td>Mar 5, 2025</td>
+                                                       <td>45/100</td>
+                                                       <td><span class="badge-status pending">Pending</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>Sports Fest 2025</td>
+                                                       <td>Jan 15, 2025</td>
+                                                       <td>200/200</td>
+                                                       <td><span class="badge-status cancelled">Completed</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                             </tbody>
+                                        </table>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-lg-4">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Quick Actions</h4>
+                                   </div>
+                                   <div class="quick-action-list">
+                                        <a href="#" class="btn btn-common btn-block mb-3"
+                                             onclick="showSection('create-event')">
+                                             <i class="lni-plus"></i> Create New Event
+                                        </a>
+                                        <a href="#" class="btn btn-border btn-block mb-3"
+                                             onclick="showSection('discounts')">
+                                             <i class="lni-tag"></i> Add Discount Code
+                                        </a>
+                                        <a href="#" class="btn btn-border btn-block mb-3"
+                                             onclick="showSection('notifications')">
+                                             <i class="lni-alarm"></i> Send Notification
+                                        </a>
+                                        <a href="#" class="btn btn-border btn-block" onclick="showSection('analytics')">
+                                             <i class="lni-download"></i> Generate Report
+                                        </a>
+                                   </div>
+                              </div>
+
+                              <div class="admin-card mt-4">
+                                   <div class="admin-card-header">
+                                        <h4>Recent Activity</h4>
+                                   </div>
+                                   <div class="activity-list">
+                                        <div class="activity-item"
+                                             style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                                             <p style="margin: 0; font-size: 13px; color: #666;">
+                                                  <strong>John Doe</strong> purchased 2 tickets for Tech Summit
+                                             </p>
+                                             <small style="color: #999;">5 minutes ago</small>
+                                        </div>
+                                        <div class="activity-item"
+                                             style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                                             <p style="margin: 0; font-size: 13px; color: #666;">
+                                                  <strong>Jane Smith</strong> registered for Cultural Night
+                                             </p>
+                                             <small style="color: #999;">15 minutes ago</small>
+                                        </div>
+                                        <div class="activity-item" style="padding: 15px 0;">
+                                             <p style="margin: 0; font-size: 13px; color: #666;">
+                                                  <strong>Mike Johnson</strong> left a 5-star review
+                                             </p>
+                                             <small style="color: #999;">1 hour ago</small>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Event Management Section -->
+          <section id="events-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Event Management</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-12">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>All Events</h4>
+                                        <div>
+                                             <button class="btn btn-common btn-sm"
+                                                  onclick="showSection('create-event')">
+                                                  <i class="lni-plus"></i> Create Event
+                                             </button>
+                                        </div>
+                                   </div>
+
+                                   <!-- Filter Options -->
+                                   <div class="row mb-4">
+                                        <div class="col-md-3">
+                                             <select class="form-control">
+                                                  <option>All Categories</option>
+                                                  <option>Technical</option>
+                                                  <option>Social</option>
+                                                  <option>Academic</option>
+                                             </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                             <select class="form-control">
+                                                  <option>All Status</option>
+                                                  <option>Active</option>
+                                                  <option>Pending</option>
+                                                  <option>Completed</option>
+                                                  <option>Cancelled</option>
+                                             </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                             <input type="text" class="form-control" placeholder="Search events...">
+                                        </div>
+                                   </div>
+
+                                   <!-- Events Table -->
+                                   <div class="table-responsive">
+                                        <table class="admin-table">
+                                             <thead>
+                                                  <tr>
+                                                       <th>ID</th>
+                                                       <th>Event Name</th>
+                                                       <th>Category</th>
+                                                       <th>Date & Time</th>
+                                                       <th>Location</th>
+                                                       <th>Tickets</th>
+                                                       <th>Revenue</th>
+                                                       <th>Status</th>
+                                                       <th>Actions</th>
+                                                  </tr>
+                                             </thead>
+                                             <tbody>
+                                                  <tr>
+                                                       <td>#001</td>
+                                                       <td>Tech Summit 2025</td>
+                                                       <td>Technical</td>
+                                                       <td>Feb 20, 2025 - 10:00 AM</td>
+                                                       <td>Main Auditorium</td>
+                                                       <td>150/200</td>
+                                                       <td>৳15,000</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view" title="View Details"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit" title="Edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete" title="Delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>#002</td>
+                                                       <td>Cultural Night</td>
+                                                       <td>Social</td>
+                                                       <td>Feb 25, 2025 - 6:00 PM</td>
+                                                       <td>Campus Ground</td>
+                                                       <td>89/150</td>
+                                                       <td>৳8,900</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>#003</td>
+                                                       <td>Workshop on AI</td>
+                                                       <td>Academic</td>
+                                                       <td>Mar 5, 2025 - 2:00 PM</td>
+                                                       <td>Lab Building</td>
+                                                       <td>45/100</td>
+                                                       <td>৳9,000</td>
+                                                       <td><span class="badge-status pending">Pending</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                             </tbody>
+                                        </table>
+                                   </div>
+
+                                   <!-- Pagination -->
+                                   <div class="row mt-4">
+                                        <div class="col-12 text-center">
+                                             <nav>
+                                                  <ul class="pagination justify-content-center">
+                                                       <li class="page-item disabled">
+                                                            <a class="page-link" href="#">Previous</a>
+                                                       </li>
+                                                       <li class="page-item active"><a class="page-link" href="#">1</a>
+                                                       </li>
+                                                       <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                                       <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                                       <li class="page-item">
+                                                            <a class="page-link" href="#">Next</a>
+                                                       </li>
+                                                  </ul>
+                                             </nav>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Create Event Section -->
+          <section id="create-event-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Create New Event</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-lg-8">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Event Details</h4>
+                                   </div>
+                                   <form>
+                                        <div class="row">
+                                             <div class="col-md-12">
+                                                  <div class="form-group">
+                                                       <label>Event Name *</label>
+                                                       <input type="text" class="form-control"
+                                                            placeholder="Enter event name" required>
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-md-6">
+                                                  <div class="form-group">
+                                                       <label>Category *</label>
+                                                       <select class="form-control" required>
+                                                            <option value="">Select Category</option>
+                                                            <option>Technical</option>
+                                                            <option>Social</option>
+                                                            <option>Academic</option>
+                                                            <option>Cultural</option>
+                                                            <option>Sports</option>
+                                                       </select>
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-md-6">
+                                                  <div class="form-group">
+                                                       <label>Location *</label>
+                                                       <input type="text" class="form-control"
+                                                            placeholder="Event location" required>
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-md-6">
+                                                  <div class="form-group">
+                                                       <label>Event Date *</label>
+                                                       <input type="date" class="form-control" required>
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-md-3">
+                                                  <div class="form-group">
+                                                       <label>Start Time *</label>
+                                                       <input type="time" class="form-control" required>
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-md-3">
+                                                  <div class="form-group">
+                                                       <label>End Time *</label>
+                                                       <input type="time" class="form-control" required>
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-md-12">
+                                                  <div class="form-group">
+                                                       <label>Event Description *</label>
+                                                       <textarea class="form-control" rows="5"
+                                                            placeholder="Describe your event..." required></textarea>
+                                                  </div>
+                                             </div>
+
+                                             <div class="col-md-12">
+                                                  <div class="form-group">
+                                                       <label>Event Banner Image</label>
+                                                       <input type="file" class="form-control" accept="image/*">
+                                                       <small class="text-muted">Recommended size: 1200x600px</small>
+                                                  </div>
+                                             </div>
+                                        </div>
+                                   </form>
+                              </div>
+                         </div>
+
+                         <div class="col-lg-4">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Ticketing Configuration</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <label>Ticket Type *</label>
+                                             <select class="form-control" required>
+                                                  <option>Free</option>
+                                                  <option>Paid</option>
+                                                  <option>Multiple Types</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Ticket Price (৳) *</label>
+                                             <input type="number" class="form-control" placeholder="0" min="0">
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Total Tickets Available *</label>
+                                             <input type="number" class="form-control" placeholder="100" min="1"
+                                                  required>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Max Tickets Per User</label>
+                                             <input type="number" class="form-control" placeholder="5" min="1"
+                                                  value="5">
+                                        </div>
+
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="earlyBird">
+                                                  <label class="custom-control-label" for="earlyBird">Enable Early Bird
+                                                       Discount</label>
+                                             </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="clubMember">
+                                                  <label class="custom-control-label" for="clubMember">Club Member
+                                                       Discount</label>
+                                             </div>
+                                        </div>
+                                   </form>
+                              </div>
+
+                              <div class="admin-card mt-4">
+                                   <div class="admin-card-header">
+                                        <h4>Event Settings</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <label>Event Status</label>
+                                             <select class="form-control">
+                                                  <option>Active</option>
+                                                  <option>Draft</option>
+                                                  <option>Pending Approval</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="emailNotif">
+                                                  <label class="custom-control-label" for="emailNotif">Send Email
+                                                       Notifications</label>
+                                             </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="certificate">
+                                                  <label class="custom-control-label" for="certificate">Generate
+                                                       Certificates</label>
+                                             </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="qrCode">
+                                                  <label class="custom-control-label" for="qrCode">Enable QR Code
+                                                       Attendance</label>
+                                             </div>
+                                        </div>
+                                   </form>
+                              </div>
+
+                              <div class="mt-4">
+                                   <button type="submit" class="btn btn-common btn-block">
+                                        <i class="lni-checkmark-circle"></i> Create Event
+                                   </button>
+                                   <button type="button" class="btn btn-secondary btn-block"
+                                        onclick="showSection('events')">
+                                        Cancel
+                                   </button>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Ticket Management Section -->
+          <section id="tickets-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Ticket Management</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card primary">
+                                   <div class="icon-box">
+                                        <i class="lni-ticket"></i>
+                                   </div>
+                                   <h3>1,253</h3>
+                                   <p>Total Tickets Sold</p>
+                              </div>
+                         </div>
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card success">
+                                   <div class="icon-box">
+                                        <i class="lni-checkmark"></i>
+                                   </div>
+                                   <h3>987</h3>
+                                   <p>Tickets Validated</p>
+                              </div>
+                         </div>
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card warning">
+                                   <div class="icon-box">
+                                        <i class="lni-timer"></i>
+                                   </div>
+                                   <h3>156</h3>
+                                   <p>Pending Validation</p>
+                              </div>
+                         </div>
+                         <div class="col-lg-3 col-md-6">
+                              <div class="stats-card danger">
+                                   <div class="icon-box">
+                                        <i class="lni-close"></i>
+                                   </div>
+                                   <h3>23</h3>
+                                   <p>Refund Requests</p>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="row mt-4">
+                         <div class="col-12">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Recent Ticket Sales</h4>
+                                        <button class="btn btn-common btn-sm">
+                                             <i class="lni-download"></i> Export Report
+                                        </button>
+                                   </div>
+
+                                   <div class="table-responsive">
+                                        <table class="admin-table">
+                                             <thead>
+                                                  <tr>
+                                                       <th>Ticket ID</th>
+                                                       <th>User Name</th>
+                                                       <th>Event</th>
+                                                       <th>Ticket Type</th>
+                                                       <th>Price</th>
+                                                       <th>Purchase Date</th>
+                                                       <th>Status</th>
+                                                       <th>Actions</th>
+                                                  </tr>
+                                             </thead>
+                                             <tbody>
+                                                  <tr>
+                                                       <td>#TKT-1001</td>
+                                                       <td>John Doe</td>
+                                                       <td>Tech Summit 2025</td>
+                                                       <td>VIP</td>
+                                                       <td>৳500</td>
+                                                       <td>Feb 10, 2025</td>
+                                                       <td><span class="badge-status active">Validated</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-download"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>#TKT-1002</td>
+                                                       <td>Jane Smith</td>
+                                                       <td>Cultural Night</td>
+                                                       <td>General</td>
+                                                       <td>৳200</td>
+                                                       <td>Feb 11, 2025</td>
+                                                       <td><span class="badge-status pending">Pending</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-download"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                             </tbody>
+                                        </table>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Discounts Section -->
+          <section id="discounts-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Discounts & Coupons</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-lg-4">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Create New Coupon</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <label>Coupon Code *</label>
+                                             <input type="text" class="form-control" placeholder="e.g., EARLY2025"
+                                                  required>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Discount Type *</label>
+                                             <select class="form-control" required>
+                                                  <option>Percentage</option>
+                                                  <option>Fixed Amount</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Discount Value *</label>
+                                             <input type="number" class="form-control" placeholder="10" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Valid For Event</label>
+                                             <select class="form-control">
+                                                  <option>All Events</option>
+                                                  <option>Tech Summit 2025</option>
+                                                  <option>Cultural Night</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Usage Limit</label>
+                                             <input type="number" class="form-control" placeholder="100">
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Valid Until</label>
+                                             <input type="date" class="form-control">
+                                        </div>
+
+                                        <button type="submit" class="btn btn-common btn-block">
+                                             <i class="lni-plus"></i> Create Coupon
+                                        </button>
+                                   </form>
+                              </div>
+                         </div>
+
+                         <div class="col-lg-8">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Active Coupons</h4>
+                                   </div>
+
+                                   <div class="table-responsive">
+                                        <table class="admin-table">
+                                             <thead>
+                                                  <tr>
+                                                       <th>Code</th>
+                                                       <th>Type</th>
+                                                       <th>Value</th>
+                                                       <th>Used</th>
+                                                       <th>Limit</th>
+                                                       <th>Valid Until</th>
+                                                       <th>Status</th>
+                                                       <th>Actions</th>
+                                                  </tr>
+                                             </thead>
+                                             <tbody>
+                                                  <tr>
+                                                       <td><strong>EARLY2025</strong></td>
+                                                       <td>Percentage</td>
+                                                       <td>20%</td>
+                                                       <td>45</td>
+                                                       <td>100</td>
+                                                       <td>Feb 20, 2025</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td><strong>CLUB50</strong></td>
+                                                       <td>Fixed</td>
+                                                       <td>৳50</td>
+                                                       <td>120</td>
+                                                       <td>Unlimited</td>
+                                                       <td>-</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                             </tbody>
+                                        </table>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Analytics Section -->
+          <section id="analytics-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Analytics & Reports</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-lg-8">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Revenue Overview</h4>
+                                        <select class="form-control" style="width: auto;">
+                                             <option>Last 7 Days</option>
+                                             <option>Last 30 Days</option>
+                                             <option>Last 3 Months</option>
+                                             <option>Last Year</option>
+                                        </select>
+                                   </div>
+                                   <div class="chart-container">
+                                        <canvas id="revenueChart"></canvas>
+                                   </div>
+                              </div>
+
+                              <div class="admin-card mt-4">
+                                   <div class="admin-card-header">
+                                        <h4>Event Performance</h4>
+                                   </div>
+                                   <div class="table-responsive">
+                                        <table class="admin-table">
+                                             <thead>
+                                                  <tr>
+                                                       <th>Event Name</th>
+                                                       <th>Tickets Sold</th>
+                                                       <th>Revenue</th>
+                                                       <th>Attendance Rate</th>
+                                                       <th>Rating</th>
+                                                  </tr>
+                                             </thead>
+                                             <tbody>
+                                                  <tr>
+                                                       <td>Tech Summit 2025</td>
+                                                       <td>150/200</td>
+                                                       <td>৳15,000</td>
+                                                       <td>75%</td>
+                                                       <td>⭐ 4.5</td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>Cultural Night</td>
+                                                       <td>89/150</td>
+                                                       <td>৳8,900</td>
+                                                       <td>59%</td>
+                                                       <td>⭐ 4.2</td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>Sports Fest 2025</td>
+                                                       <td>200/200</td>
+                                                       <td>৳10,000</td>
+                                                       <td>100%</td>
+                                                       <td>⭐ 4.8</td>
+                                                  </tr>
+                                             </tbody>
+                                        </table>
+                                   </div>
+                              </div>
+                         </div>
+
+                         <div class="col-lg-4">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Quick Stats</h4>
+                                   </div>
+                                   <div style="padding: 20px 0;">
+                                        <div style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                                             <h5 style="color: #666; font-size: 14px; margin: 0 0 5px;">Total Revenue
+                                             </h5>
+                                             <h3 style="color: #E91E63; margin: 0;">৳45,250</h3>
+                                        </div>
+                                        <div style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                                             <h5 style="color: #666; font-size: 14px; margin: 0 0 5px;">Avg. Ticket
+                                                  Price</h5>
+                                             <h3 style="color: #E91E63; margin: 0;">৳185</h3>
+                                        </div>
+                                        <div style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                                             <h5 style="color: #666; font-size: 14px; margin: 0 0 5px;">Avg. Attendance
+                                             </h5>
+                                             <h3 style="color: #E91E63; margin: 0;">78%</h3>
+                                        </div>
+                                        <div style="padding: 15px 0;">
+                                             <h5 style="color: #666; font-size: 14px; margin: 0 0 5px;">Customer
+                                                  Satisfaction</h5>
+                                             <h3 style="color: #E91E63; margin: 0;">4.5/5.0</h3>
+                                        </div>
+                                   </div>
+                              </div>
+
+                              <div class="admin-card mt-4">
+                                   <div class="admin-card-header">
+                                        <h4>Generate Report</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <label>Report Type</label>
+                                             <select class="form-control">
+                                                  <option>Sales Report</option>
+                                                  <option>Event Report</option>
+                                                  <option>User Report</option>
+                                                  <option>Revenue Report</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Date Range</label>
+                                             <select class="form-control">
+                                                  <option>Last 7 Days</option>
+                                                  <option>Last 30 Days</option>
+                                                  <option>Last 3 Months</option>
+                                                  <option>Custom Range</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Format</label>
+                                             <select class="form-control">
+                                                  <option>PDF</option>
+                                                  <option>Excel</option>
+                                                  <option>CSV</option>
+                                             </select>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-common btn-block">
+                                             <i class="lni-download"></i> Generate Report
+                                        </button>
+                                   </form>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Users Section -->
+          <section id="users-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">User Management</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-12">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Registered Users</h4>
+                                        <div>
+                                             <input type="text" class="form-control" placeholder="Search users..."
+                                                  style="width: 300px; display: inline-block;">
+                                        </div>
+                                   </div>
+
+                                   <div class="table-responsive">
+                                        <table class="admin-table">
+                                             <thead>
+                                                  <tr>
+                                                       <th>User ID</th>
+                                                       <th>Name</th>
+                                                       <th>Email</th>
+                                                       <th>Phone</th>
+                                                       <th>Department</th>
+                                                       <th>Events Attended</th>
+                                                       <th>Registered On</th>
+                                                       <th>Status</th>
+                                                       <th>Actions</th>
+                                                  </tr>
+                                             </thead>
+                                             <tbody>
+                                                  <tr>
+                                                       <td>#U001</td>
+                                                       <td>John Doe</td>
+                                                       <td>john@example.com</td>
+                                                       <td>+880 1712345678</td>
+                                                       <td>CSE</td>
+                                                       <td>5</td>
+                                                       <td>Jan 15, 2025</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                                  <tr>
+                                                       <td>#U002</td>
+                                                       <td>Jane Smith</td>
+                                                       <td>jane@example.com</td>
+                                                       <td>+880 1798765432</td>
+                                                       <td>EEE</td>
+                                                       <td>3</td>
+                                                       <td>Jan 18, 2025</td>
+                                                       <td><span class="badge-status active">Active</span></td>
+                                                       <td>
+                                                            <div class="action-buttons">
+                                                                 <button class="action-btn view"><i
+                                                                           class="lni-eye"></i></button>
+                                                                 <button class="action-btn edit"><i
+                                                                           class="lni-pencil"></i></button>
+                                                                 <button class="action-btn delete"><i
+                                                                           class="lni-trash"></i></button>
+                                                            </div>
+                                                       </td>
+                                                  </tr>
+                                             </tbody>
+                                        </table>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Notifications Section -->
+          <section id="notifications-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Notifications</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-lg-6">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Send Notification</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <label>Notification Type *</label>
+                                             <select class="form-control" required>
+                                                  <option>Email</option>
+                                                  <option>SMS</option>
+                                                  <option>Push Notification</option>
+                                                  <option>All</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Send To *</label>
+                                             <select class="form-control" required>
+                                                  <option>All Users</option>
+                                                  <option>Event Participants</option>
+                                                  <option>Club Members</option>
+                                                  <option>Specific Users</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Related Event</label>
+                                             <select class="form-control">
+                                                  <option>None</option>
+                                                  <option>Tech Summit 2025</option>
+                                                  <option>Cultural Night</option>
+                                                  <option>Workshop on AI</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Subject *</label>
+                                             <input type="text" class="form-control" placeholder="Notification subject"
+                                                  required>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Message *</label>
+                                             <textarea class="form-control" rows="5" placeholder="Your message here..."
+                                                  required></textarea>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-common btn-block">
+                                             <i class="lni-envelope"></i> Send Notification
+                                        </button>
+                                   </form>
+                              </div>
+                         </div>
+
+                         <div class="col-lg-6">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Notification History</h4>
+                                   </div>
+                                   <div style="max-height: 500px; overflow-y: auto;">
+                                        <div style="padding: 15px; border-bottom: 1px solid #eee;">
+                                             <div
+                                                  style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                                  <strong>Event Reminder - Tech Summit</strong>
+                                                  <span class="badge-status active">Sent</span>
+                                             </div>
+                                             <p style="font-size: 13px; color: #666; margin: 0;">Sent to 150 users via
+                                                  Email</p>
+                                             <small style="color: #999;">Feb 10, 2025 at 10:30 AM</small>
+                                        </div>
+                                        <div style="padding: 15px; border-bottom: 1px solid #eee;">
+                                             <div
+                                                  style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                                  <strong>New Event Announcement</strong>
+                                                  <span class="badge-status active">Sent</span>
+                                             </div>
+                                             <p style="font-size: 13px; color: #666; margin: 0;">Sent to 856 users via
+                                                  Push</p>
+                                             <small style="color: #999;">Feb 8, 2025 at 2:15 PM</small>
+                                        </div>
+                                        <div style="padding: 15px; border-bottom: 1px solid #eee;">
+                                             <div
+                                                  style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                                  <strong>Discount Code Available</strong>
+                                                  <span class="badge-status active">Sent</span>
+                                             </div>
+                                             <p style="font-size: 13px; color: #666; margin: 0;">Sent to Club Members
+                                                  via Email</p>
+                                             <small style="color: #999;">Feb 5, 2025 at 9:00 AM</small>
+                                        </div>
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Settings Section -->
+          <section id="settings-section" class="admin-section" style="display: none;">
+               <div class="container-fluid">
+                    <div class="row mb-4">
+                         <div class="col-12">
+                              <h2 class="section-title" style="text-align: left;">Settings</h2>
+                         </div>
+                    </div>
+
+                    <div class="row">
+                         <div class="col-lg-6">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Platform Settings</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <label>Platform Name</label>
+                                             <input type="text" class="form-control" value="Campus Connect" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Contact Email</label>
+                                             <input type="email" class="form-control" value="admin@campusconnect.edu"
+                                                  required>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Support Phone</label>
+                                             <input type="tel" class="form-control" value="+880 1712345678" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Time Zone</label>
+                                             <select class="form-control">
+                                                  <option>Bangladesh (GMT +6)</option>
+                                                  <option>India (GMT +5:30)</option>
+                                                  <option>UTC</option>
+                                             </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>Currency</label>
+                                             <select class="form-control">
+                                                  <option>BDT (৳)</option>
+                                                  <option>USD ($)</option>
+                                                  <option>EUR (€)</option>
+                                             </select>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-common">
+                                             <i class="lni-save"></i> Save Changes
+                                        </button>
+                                   </form>
+                              </div>
+                         </div>
+
+                         <div class="col-lg-6">
+                              <div class="admin-card">
+                                   <div class="admin-card-header">
+                                        <h4>Email Configuration</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <label>SMTP Host</label>
+                                             <input type="text" class="form-control" placeholder="smtp.gmail.com">
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>SMTP Port</label>
+                                             <input type="number" class="form-control" placeholder="587">
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>SMTP Username</label>
+                                             <input type="text" class="form-control">
+                                        </div>
+
+                                        <div class="form-group">
+                                             <label>SMTP Password</label>
+                                             <input type="password" class="form-control">
+                                        </div>
+
+                                        <button type="submit" class="btn btn-common">
+                                             <i class="lni-save"></i> Save Configuration
+                                        </button>
+                                   </form>
+                              </div>
+
+                              <div class="admin-card mt-4">
+                                   <div class="admin-card-header">
+                                        <h4>Payment Gateway</h4>
+                                   </div>
+                                   <form>
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="bkash"
+                                                       checked>
+                                                  <label class="custom-control-label" for="bkash">bKash</label>
+                                             </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="rocket"
+                                                       checked>
+                                                  <label class="custom-control-label" for="rocket">Rocket</label>
+                                             </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                             <div class="custom-control custom-checkbox">
+                                                  <input type="checkbox" class="custom-control-input" id="nagad">
+                                                  <label class="custom-control-label" for="nagad">Nagad</label>
+                                             </div>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-common">
+                                             <i class="lni-save"></i> Update Settings
+                                        </button>
+                                   </form>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+     </main>
+
+     <!-- JavaScript Files -->
+     <script src="assets/js/jquery-min.js"></script>
+     <script src="assets/js/popper.min.js"></script>
+     <script src="assets/js/bootstrap.min.js"></script>
+     <script src="assets/js/jquery.countdown.min.js"></script>
+     <script src="assets/js/jquery.nav.js"></script>
+     <script src="assets/js/jquery.easing.min.js"></script>
+     <script src="assets/js/wow.js"></script>
+     <script src="assets/js/jquery.slicknav.js"></script>
+     <script src="assets/js/nivo-lightbox.js"></script>
+     <script src="assets/js/main.js"></script>
+
+     <script>
+          // Section Navigation
+          function showSection(sectionName) {
+               // Hide all sections
+               const sections = document.querySelectorAll('.admin-section');
+               sections.forEach(section => {
+                    section.style.display = 'none';
+               });
+
+               // Show selected section
+               document.getElementById(sectionName + '-section').style.display = 'block';
+
+               // Update active menu item
+               const menuLinks = document.querySelectorAll('.sidebar-menu a');
+               menuLinks.forEach(link => {
+                    link.classList.remove('active');
+               });
+               event.target.closest('a').classList.add('active');
+
+               // Close mobile sidebar if open
+               if (window.innerWidth <= 991) {
+                    document.getElementById('adminSidebar').classList.remove('active');
+               }
+          }
+
+          // Toggle Mobile Sidebar
+          function toggleSidebar() {
+               document.getElementById('adminSidebar').classList.toggle('active');
+          }
+
+          // Close sidebar when clicking outside on mobile
+          document.addEventListener('click', function (event) {
+               const sidebar = document.getElementById('adminSidebar');
+               const toggle = document.querySelector('.mobile-menu-toggle');
+
+               if (window.innerWidth <= 991) {
+                    if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                         sidebar.classList.remove('active');
+                    }
+               }
+          });
+
+          // Initialize on page load
+          document.addEventListener('DOMContentLoaded', function () {
+               // Show dashboard by default
+               showSection('dashboard');
+          });
+     </script>
+</body>
+
+</html>

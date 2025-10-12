@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <!-- Required meta tags -->
+     <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+     <title>Campus Connect - User Registration</title>
+
+     <!-- Bootstrap CSS -->
+     <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+     <!-- Icon -->
+     <link rel="stylesheet" type="text/css" href="assets/fonts/line-icons.css">
+     <!-- Slicknav -->
+     <link rel="stylesheet" type="text/css" href="assets/css/slicknav.css">
+     <!-- Animate -->
+     <link rel="stylesheet" type="text/css" href="assets/css/animate.css">
+     <!-- Main Style -->
+     <link rel="stylesheet" type="text/css" href="assets/css/main.css">
+     <!-- Registration Style -->
+     <link rel="stylesheet" type="text/css" href="assets/css/registration.css">
+     <!-- Responsive Style -->
+     <link rel="stylesheet" type="text/css" href="assets/css/responsive.css">
+</head>
+
+<body>
+     <!-- Header Area wrapper Starts -->
+     <header id="header-wrap">
+          <!-- Navbar Start -->
+          <nav class="navbar navbar-expand-lg fixed-top scrolling-navbar indigo">
+               <div class="container">
+                    <!-- Brand and toggle get grouped for better mobile display -->
+                    <div class="navbar-header">
+                         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar"
+                              aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+                              <span class="navbar-toggler-icon"></span>
+                              <span class="icon-menu"></span>
+                              <span class="icon-menu"></span>
+                              <span class="icon-menu"></span>
+                         </button>
+                         <a href="index.html" class="navbar-brand">
+                              <img src="assets/img/logo.png" alt="Campus Connect">
+                         </a>
+                    </div>
+                    <div class="collapse navbar-collapse" id="main-navbar">
+                         <ul class="navbar-nav mr-auto w-100 justify-content-end">
+                              <li class="nav-item">
+                                   <a class="nav-link" href="index.html">Home</a>
+                              </li>
+                              <li class="nav-item">
+                                   <a class="nav-link" href="index.html#about">About</a>
+                              </li>
+                              <li class="nav-item">
+                                   <a class="nav-link" href="index.html#schedules">Events</a>
+                              </li>
+                              <li class="nav-item">
+                                   <a class="nav-link" href="login.html">Login</a>
+                              </li>
+                              <li class="nav-item active">
+                                   <a class="nav-link" href="registration.html">Register</a>
+                              </li>
+                         </ul>
+                    </div>
+               </div>
+          </nav>
+          <!-- Navbar End -->
+     </header>
+     <!-- Header Area wrapper End -->
+
+     <!-- Registration Section Start -->
+     <section id="registration-section" class="section-padding">
+          <div class="container">
+               <div class="row justify-content-center">
+                    <div class="col-lg-8 col-md-10">
+                         <div class="registration-wrapper">
+                              <!-- Registration Header -->
+                              <div class="registration-header text-center">
+                                   <h2 class="registration-title">Join Campus Connect</h2>
+                                   <p class="registration-subtitle">Create your account and start exploring amazing
+                                        campus events</p>
+                              </div>
+
+                              <!-- Registration Form -->
+                              <div class="registration-form-wrapper">
+                                   <form id="registrationForm" class="registration-form">
+                                        <!-- Registration Type Selection -->
+                                        <div class="registration-type-selector mb-4">
+                                             <h5 class="form-section-title">Choose Registration Method</h5>
+                                             <div class="row">
+                                                  <div class="col-md-4 mb-3">
+                                                       <div class="registration-type-card" data-type="email">
+                                                            <div class="type-icon">
+                                                                 <i class="lni-envelope"></i>
+                                                            </div>
+                                                            <h6>Email</h6>
+                                                            <p>Register with email address</p>
+                                                       </div>
+                                                  </div>
+                                                  <div class="col-md-4 mb-3">
+                                                       <div class="registration-type-card" data-type="mobile">
+                                                            <div class="type-icon">
+                                                                 <i class="lni-phone"></i>
+                                                            </div>
+                                                            <h6>Mobile</h6>
+                                                            <p>Register with mobile number</p>
+                                                       </div>
+                                                  </div>
+                                                  <div class="col-md-4 mb-3">
+                                                       <div class="registration-type-card" data-type="google">
+                                                            <div class="type-icon">
+                                                                 <i class="lni-google"></i>
+                                                            </div>
+                                                            <h6>Google</h6>
+                                                            <p>Register with Google account</p>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- Personal Information -->
+                                        <div class="form-section">
+                                             <h5 class="form-section-title">Personal Information</h5>
+                                             <div class="row">
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="firstName">First Name *</label>
+                                                            <input type="text" class="form-control" id="firstName"
+                                                                 name="firstName" required>
+                                                            <div class="invalid-feedback"></div>
+                                                       </div>
+                                                  </div>
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="lastName">Last Name *</label>
+                                                            <input type="text" class="form-control" id="lastName"
+                                                                 name="lastName" required>
+                                                            <div class="invalid-feedback"></div>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- Contact Information -->
+                                        <div class="form-section">
+                                             <h5 class="form-section-title">Contact Information</h5>
+
+                                             <!-- Email Registration Fields -->
+                                             <div id="emailFields" class="registration-fields">
+                                                  <div class="form-group">
+                                                       <label for="email">Email Address *</label>
+                                                       <input type="email" class="form-control" id="email" name="email">
+                                                       <div class="invalid-feedback"></div>
+                                                  </div>
+                                                  <div class="form-group">
+                                                       <label for="mobileOptional">Mobile Number (Optional)</label>
+                                                       <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                 <select class="form-control country-code"
+                                                                      id="countryCodeOptional">
+                                                                      <option value="+880">+880 (BD)</option>
+                                                                      <option value="+91">+91 (IN)</option>
+                                                                      <option value="+1">+1 (US)</option>
+                                                                 </select>
+                                                            </div>
+                                                            <input type="tel" class="form-control" id="mobileOptional"
+                                                                 name="mobileOptional">
+                                                       </div>
+                                                  </div>
+                                             </div>
+
+                                             <!-- Mobile Registration Fields -->
+                                             <div id="mobileFields" class="registration-fields" style="display: none;">
+                                                  <div class="form-group">
+                                                       <label for="mobileRequired">Mobile Number *</label>
+                                                       <div class="input-group">
+                                                            <div class="input-group-prepend">
+                                                                 <select class="form-control country-code"
+                                                                      id="countryCodeRequired">
+                                                                      <option value="+880">+880 (BD)</option>
+                                                                      <option value="+91">+91 (IN)</option>
+                                                                      <option value="+1">+1 (US)</option>
+                                                                 </select>
+                                                            </div>
+                                                            <input type="tel" class="form-control" id="mobileRequired"
+                                                                 name="mobileRequired">
+                                                       </div>
+                                                       <div class="invalid-feedback"></div>
+                                                  </div>
+                                                  <div class="form-group">
+                                                       <label for="emailOptional">Email Address (Optional)</label>
+                                                       <input type="email" class="form-control" id="emailOptional"
+                                                            name="emailOptional">
+                                                  </div>
+                                             </div>
+
+                                             <!-- Google Registration Fields -->
+                                             <div id="googleFields" class="registration-fields" style="display: none;">
+                                                  <div class="google-signin-wrapper">
+                                                       <button type="button" class="btn btn-google"
+                                                            id="googleSignInBtn">
+                                                            <i class="lni-google"></i> Continue with Google
+                                                       </button>
+                                                       <p class="google-signin-note">We'll automatically fill your
+                                                            information from Google</p>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- Academic Information -->
+                                        <div class="form-section">
+                                             <h5 class="form-section-title">Academic Information</h5>
+                                             <div class="row">
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="university">University/Institution *</label>
+                                                            <input type="text" class="form-control" id="university"
+                                                                 name="university" required>
+                                                            <div class="invalid-feedback"></div>
+                                                       </div>
+                                                  </div>
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="department">Department *</label>
+                                                            <select class="form-control" id="department"
+                                                                 name="department" required>
+                                                                 <option value="">Select Department</option>
+                                                                 <option value="Computer Science">Computer Science
+                                                                 </option>
+                                                                 <option value="Engineering">Engineering</option>
+                                                                 <option value="Business Administration">Business
+                                                                      Administration</option>
+                                                                 <option value="Arts & Literature">Arts & Literature
+                                                                 </option>
+                                                                 <option value="Science">Science</option>
+                                                                 <option value="Medicine">Medicine</option>
+                                                                 <option value="Law">Law</option>
+                                                                 <option value="Other">Other</option>
+                                                            </select>
+                                                            <div class="invalid-feedback"></div>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                             <div class="row">
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="studentId">Student ID</label>
+                                                            <input type="text" class="form-control" id="studentId"
+                                                                 name="studentId">
+                                                       </div>
+                                                  </div>
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="graduationYear">Expected Graduation Year</label>
+                                                            <select class="form-control" id="graduationYear"
+                                                                 name="graduationYear">
+                                                                 <option value="">Select Year</option>
+                                                                 <option value="2024">2024</option>
+                                                                 <option value="2025">2025</option>
+                                                                 <option value="2026">2026</option>
+                                                                 <option value="2027">2027</option>
+                                                                 <option value="2028">2028</option>
+                                                            </select>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- Event Interests -->
+                                        <div class="form-section">
+                                             <h5 class="form-section-title">Event Interests (Optional)</h5>
+                                             <div class="interests-grid">
+                                                  <div class="interest-item">
+                                                       <input type="checkbox" id="academic" name="interests[]"
+                                                            value="academic">
+                                                       <label for="academic">
+                                                            <i class="lni-graduation"></i>
+                                                            <span>Academic Events</span>
+                                                       </label>
+                                                  </div>
+                                                  <div class="interest-item">
+                                                       <input type="checkbox" id="technical" name="interests[]"
+                                                            value="technical">
+                                                       <label for="technical">
+                                                            <i class="lni-cog"></i>
+                                                            <span>Technical Workshops</span>
+                                                       </label>
+                                                  </div>
+                                                  <div class="interest-item">
+                                                       <input type="checkbox" id="social" name="interests[]"
+                                                            value="social">
+                                                       <label for="social">
+                                                            <i class="lni-users"></i>
+                                                            <span>Social Events</span>
+                                                       </label>
+                                                  </div>
+                                                  <div class="interest-item">
+                                                       <input type="checkbox" id="sports" name="interests[]"
+                                                            value="sports">
+                                                       <label for="sports">
+                                                            <i class="lni-basketball"></i>
+                                                            <span>Sports & Recreation</span>
+                                                       </label>
+                                                  </div>
+                                                  <div class="interest-item">
+                                                       <input type="checkbox" id="cultural" name="interests[]"
+                                                            value="cultural">
+                                                       <label for="cultural">
+                                                            <i class="lni-music"></i>
+                                                            <span>Cultural Programs</span>
+                                                       </label>
+                                                  </div>
+                                                  <div class="interest-item">
+                                                       <input type="checkbox" id="business" name="interests[]"
+                                                            value="business">
+                                                       <label for="business">
+                                                            <i class="lni-briefcase"></i>
+                                                            <span>Business & Career</span>
+                                                       </label>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- Password Section (for email/mobile registration) -->
+                                        <div class="form-section" id="passwordSection">
+                                             <h5 class="form-section-title">Security</h5>
+                                             <div class="row">
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="password">Password *</label>
+                                                            <div class="password-input-wrapper">
+                                                                 <input type="password" class="form-control"
+                                                                      id="password" name="password" required>
+                                                                 <button type="button" class="password-toggle"
+                                                                      onclick="togglePassword('password')">
+                                                                      <i class="lni-eye"></i>
+                                                                 </button>
+                                                            </div>
+                                                            <div class="password-requirements">
+                                                                 <small>Password must contain at least 8 characters,
+                                                                      including uppercase, lowercase, number and special
+                                                                      character</small>
+                                                            </div>
+                                                            <div class="invalid-feedback"></div>
+                                                       </div>
+                                                  </div>
+                                                  <div class="col-md-6">
+                                                       <div class="form-group">
+                                                            <label for="confirmPassword">Confirm Password *</label>
+                                                            <div class="password-input-wrapper">
+                                                                 <input type="password" class="form-control"
+                                                                      id="confirmPassword" name="confirmPassword"
+                                                                      required>
+                                                                 <button type="button" class="password-toggle"
+                                                                      onclick="togglePassword('confirmPassword')">
+                                                                      <i class="lni-eye"></i>
+                                                                 </button>
+                                                            </div>
+                                                            <div class="invalid-feedback"></div>
+                                                       </div>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- Terms and Conditions -->
+                                        <div class="form-section">
+                                             <div class="terms-section">
+                                                  <div class="form-check">
+                                                       <input type="checkbox" class="form-check-input" id="agreeTerms"
+                                                            name="agreeTerms" required>
+                                                       <label class="form-check-label" for="agreeTerms">
+                                                            I agree to the <a href="#" data-toggle="modal"
+                                                                 data-target="#termsModal">Terms of Service</a>
+                                                            and <a href="#" data-toggle="modal"
+                                                                 data-target="#privacyModal">Privacy Policy</a> *
+                                                       </label>
+                                                       <div class="invalid-feedback"></div>
+                                                  </div>
+                                                  <div class="form-check">
+                                                       <input type="checkbox" class="form-check-input"
+                                                            id="subscribeNewsletter" name="subscribeNewsletter">
+                                                       <label class="form-check-label" for="subscribeNewsletter">
+                                                            I want to receive event notifications and newsletters
+                                                       </label>
+                                                  </div>
+                                             </div>
+                                        </div>
+
+                                        <!-- Submit Button -->
+                                        <div class="form-submit text-center">
+                                             <button type="submit"
+                                                  class="btn btn-common btn-lg registration-submit-btn">
+                                                  <i class="lni-user"></i> Create Account
+                                             </button>
+                                        </div>
+
+                                        <!-- Login Link -->
+                                        <div class="login-link text-center mt-4">
+                                             <p>Already have an account? <a href="login.html">Login here</a></p>
+                                        </div>
+                                   </form>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </section>
+     <!-- Registration Section End -->
+
+     <!-- Loading Overlay -->
+     <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+          <div class="loading-content">
+               <div class="loading-spinner"></div>
+               <p>Creating your account...</p>
+          </div>
+     </div>
+
+     <!-- Terms Modal -->
+     <div class="modal fade" id="termsModal" tabindex="-1" role="dialog" aria-labelledby="termsModalLabel"
+          aria-hidden="true">
+          <div class="modal-dialog modal-lg" role="document">
+               <div class="modal-content">
+                    <div class="modal-header">
+                         <h5 class="modal-title" id="termsModalLabel">Terms of Service</h5>
+                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                              <span aria-hidden="true">&times;</span>
+                         </button>
+                    </div>
+                    <div class="modal-body">
+                         <h6>1. Acceptance of Terms</h6>
+                         <p>By using Campus Connect platform, you agree to these terms and conditions...</p>
+
+                         <h6>2. User Responsibilities</h6>
+                         <p>Users are responsible for maintaining account security and providing accurate information...
+                         </p>
+
+                         <h6>3. Event Participation</h6>
+                         <p>Users must follow event guidelines and respect organizers' policies...</p>
+
+                         <!-- Add more terms as needed -->
+                    </div>
+                    <div class="modal-footer">
+                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+               </div>
+          </div>
+     </div>
+
+     <!-- Privacy Modal -->
+     <div class="modal fade" id="privacyModal" tabindex="-1" role="dialog" aria-labelledby="privacyModalLabel"
+          aria-hidden="true">
+          <div class="modal-dialog modal-lg" role="document">
+               <div class="modal-content">
+                    <div class="modal-header">
+                         <h5 class="modal-title" id="privacyModalLabel">Privacy Policy</h5>
+                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                              <span aria-hidden="true">&times;</span>
+                         </button>
+                    </div>
+                    <div class="modal-body">
+                         <h6>Information We Collect</h6>
+                         <p>We collect information you provide when registering and using our services...</p>
+
+                         <h6>How We Use Your Information</h6>
+                         <p>Your information is used to provide services, send notifications, and improve our
+                              platform...</p>
+
+                         <h6>Data Security</h6>
+                         <p>We implement appropriate security measures to protect your personal information...</p>
+
+                         <!-- Add more privacy policy content -->
+                    </div>
+                    <div class="modal-footer">
+                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+               </div>
+          </div>
+     </div>
+
+     <!-- Footer Section Start -->
+     <footer class="footer-area section-padding">
+          <div class="container">
+               <div class="row">
+                    <div class="col-md-6 col-lg-3 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.2s">
+                         <h3><img src="assets/img/logo.png" alt="Campus Connect"></h3>
+                         <p>Campus Connect - Your gateway to amazing campus events and experiences. Join our community
+                              today!</p>
+                    </div>
+                    <div class="col-md-6 col-lg-3 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.4s">
+                         <h3>QUICK LINKS</h3>
+                         <ul>
+                              <li><a href="index.html">Home</a></li>
+                              <li><a href="index.html#about">About</a></li>
+                              <li><a href="index.html#schedules">Events</a></li>
+                              <li><a href="login.html">Login</a></li>
+                              <li><a href="registration.html">Register</a></li>
+                         </ul>
+                    </div>
+                    <div class="col-md-6 col-lg-3 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.6s">
+                         <h3>SUPPORT</h3>
+                         <ul>
+                              <li><a href="#">Help Center</a></li>
+                              <li><a href="#">Contact Support</a></li>
+                              <li><a href="#">FAQ</a></li>
+                              <li><a href="#">Privacy Policy</a></li>
+                              <li><a href="#">Terms of Service</a></li>
+                         </ul>
+                    </div>
+                    <div class="col-md-6 col-lg-3 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.8s">
+                         <h3>FOLLOW US</h3>
+                         <div class="widget">
+                              <ul class="footer-social">
+                                   <li><a class="facebook" href="#"><i class="lni-facebook-filled"></i></a></li>
+                                   <li><a class="twitter" href="#"><i class="lni-twitter-filled"></i></a></li>
+                                   <li><a class="linkedin" href="#"><i class="lni-linkedin-filled"></i></a></li>
+                                   <li><a class="google-plus" href="#"><i class="lni-google-plus"></i></a></li>
+                              </ul>
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </footer>
+     <!-- Footer Section End -->
+
+     <!-- Copyright -->
+     <div id="copyright">
+          <div class="container">
+               <div class="row">
+                    <div class="col-md-12">
+                         <div class="site-info text-center">
+                              <p>&copy; 2024 Campus Connect. All rights reserved.</p>
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </div>
+
+     <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+     <script src="assets/js/jquery-min.js"></script>
+     <script src="assets/js/popper.min.js"></script>
+     <script src="assets/js/bootstrap.min.js"></script>
+     <script src="assets/js/registration.js"></script>
+</body>
+
+</html>

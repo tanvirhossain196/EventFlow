@@ -2217,3 +2217,51 @@ a.back-to-top:hover, a.back-to-top:focus {
   color: #fff;
   border-color: #fff;
 }
+
+
+/* Search Field Styles */
+    .navbar-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin: 0 10px;
+    }
+
+    .navbar-search input {
+      border: 1px solid #e5e5e5;
+      border-radius: 4px;
+      padding: 8px 15px 8px 40px;
+      font-size: 14px;
+      width: 150px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-search input:focus {
+      outline: none;
+      border-color: #E91E63;
+      box-shadow: 0 0 5px rgba(233, 30, 99, 0.2);
+      width: 250px;
+    }
+
+    .navbar-search i {
+      position: absolute;
+      left: 15px;
+      color: #666;
+      font-size: 16px;
+    }
+
+    /* Mobile responsive for search */
+    @media (max-width: 991px) {
+      .navbar-search {
+        margin: 10px 0;
+        width: 100%;
+      }
+
+      .navbar-search input {
+        width: 100%;
+      }
+
+      .navbar-search input:focus {
+        width: 100%;
+      }
+    }

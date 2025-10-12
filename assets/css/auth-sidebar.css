@@ -1,0 +1,368 @@
+/* Auth Sidebar Styles */
+.auth-sidebar {
+  position: fixed;
+  top: 0;
+  right: -500px;
+  width: 500px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 99999;
+  transition: right 0.3s ease-in-out;
+  overflow-y: auto;
+}
+
+.auth-sidebar.active {
+  right: 0;
+}
+
+.auth-sidebar-content {
+  padding: 50px 35px;
+  position: relative;
+  min-height: 100%;
+}
+
+.auth-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #f5f5f5;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.3s;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.auth-close-btn:hover {
+  background: #e91e63;
+  color: #fff;
+}
+
+.auth-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #212121;
+  margin-bottom: 25px;
+  text-align: center;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.auth-icon {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-icon i {
+  font-size: 60px;
+  color: #e91e63;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 30px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.auth-tab.active {
+  background: #e91e63;
+  color: #fff;
+}
+
+.auth-form {
+  display: none;
+}
+
+.auth-form.active {
+  display: block;
+}
+
+.auth-form .form-group {
+  margin-bottom: 20px;
+}
+
+.auth-form label {
+  display: block;
+  font-size: 14px;
+  color: #212121;
+  margin-bottom: 10px;
+  font-weight: 500;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.auth-form .form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+  font-family: "Hind Siliguri", sans-serif;
+  background: #f9f9f9;
+}
+
+.auth-form .form-control:focus {
+  border-color: #e91e63;
+  outline: none;
+  background: #fff;
+}
+
+.auth-form .form-control::placeholder {
+  color: #999;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 15px;
+  margin-top: 10px;
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 500;
+}
+
+.auth-submit-btn i {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+.auth-country-btn {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 15px;
+  margin-top: 15px;
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 500;
+  background: #fff;
+  color: #212121;
+  border: 1px solid #e5e5e5;
+}
+
+.auth-country-btn:hover {
+  border-color: #e91e63;
+  color: #e91e63;
+  background: #fff;
+}
+
+.auth-country-btn i {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+.auth-button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.auth-button-group .btn {
+  flex: 1;
+  padding: 13px 20px;
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 500;
+}
+
+.auth-button-group .btn i {
+  font-size: 14px;
+}
+
+.auth-button-group .btn-border i {
+  margin-right: 8px;
+}
+
+.auth-button-group .btn-common i {
+  margin-left: 8px;
+}
+
+.auth-footer-links {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.auth-footer-links a {
+  color: #e91e63;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.auth-footer-links span {
+  margin: 0 8px;
+  color: #999;
+}
+
+.auth-note {
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  margin-top: 25px;
+  line-height: 1.8;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.auth-note a {
+  color: #e91e63;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-note a:hover {
+  text-decoration: underline;
+}
+
+.auth-support {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: 25px;
+  font-family: "Hind Siliguri", sans-serif;
+  line-height: 1.6;
+}
+
+.auth-support strong {
+  color: #212121;
+  font-weight: 600;
+}
+
+/* Confirmation Modal */
+.confirm-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999999;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirm-modal.active {
+  display: flex;
+}
+
+.confirm-modal-content {
+  background: #fff;
+  padding: 30px 30px;
+  border-radius: 8px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.confirm-icon {
+  margin-bottom: 20px;
+}
+
+.confirm-icon i {
+  font-size: 50px;
+  color: #E91E63;
+}
+
+.confirm-modal-content p {
+  font-size: 15px;
+  color: #212121;
+  margin-bottom: 25px;
+  line-height: 1.7;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 500;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.confirm-buttons .btn {
+  flex: 1;
+  padding: 12px 18px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.confirm-buttons .btn-border {
+  background: #fff;
+  color: #212121;
+  border: 1px solid #ddd;
+}
+
+.confirm-buttons .btn-border:hover {
+  background: #f5f5f5;
+  color: #212121;
+  border-color: #E91E63;
+}
+
+.confirm-buttons .btn-common {
+  background: #E91E63;
+  color: #fff;
+  border: none;
+}
+
+.confirm-buttons .btn-common:hover {
+  background: #F50057;
+  color: #fff;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99998;
+}
+
+.sidebar-overlay.active {
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .auth-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  .auth-sidebar-content {
+    padding: 40px 25px;
+  }
+
+  .confirm-modal-content {
+    padding: 35px 25px;
+    max-width: 350px;
+  }
+}
